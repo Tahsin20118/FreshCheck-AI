@@ -55,6 +55,8 @@ Manually inspecting produce for spoilage is slow and subjective. This project ex
 
 Classes (14 produce types x 2 conditions): Apple, Banana, Bellpepper, Carrot, Cucumber, Grape, Guava, Jujube, Mango, Orange, Pomegranate, Potato, Strawberry, Tomato - each `Healthy` or `Rotten`.
 
+**Training notebook:** [notebooks/ML_project.ipynb](notebooks/ML_project.ipynb) (data preparation, training, fine-tuning, evaluation)
+
 ### Preprocessing (must match training)
 
 ```python
@@ -93,6 +95,8 @@ FreshCheck-AI/
 ├── ml_model/
 │   ├── class_names.json         # included
 │   └── resnet_model.h5          # YOU add this (see below)
+├── notebooks/
+│   └── ML_project.ipynb         # model training and evaluation
 ├── templates/                   # Bootstrap 5 templates
 ├── static/                      # css, js, images
 └── media/uploads/               # user uploads (git-ignored)
