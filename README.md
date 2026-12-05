@@ -238,7 +238,7 @@ GitHub blocks files larger than 100 MB, so `resnet_model.h5` (~273 MB) cannot be
   Then delete the `ml_model/*.h5` line from `.gitignore` and run `git add .gitattributes .gitignore ml_model/resnet_model.h5`.
 - **External hosting** (Google Drive, Hugging Face Hub): put the download link in this README.
 
-> Model download link: *add your link here*
+> Model download link: **[resnet_model.h5 (v1.0 release)] (https://github.com/Tahsin20118/FreshCheck-AI/releases/download/v1.0/resnet_model.h5)
 
 ## Push to GitHub
 
