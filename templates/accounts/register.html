@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="fc-card p-4 p-md-5">
+        <h1 class="h3 fw-bold mb-1">Create your account</h1>
+        <p class="text-muted mb-4">Your predictions are private and saved to your own history.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for error in form.non_field_errors %}<div class="alert alert-danger py-2">{{ error }}</div>{% endfor %}
+          {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+          <button type="submit" class="btn btn-success btn-lg w-100 mt-2">Sign up</button>
+        </form>
+        <p class="text-center text-muted mt-4 mb-0">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+:root {
+  --fc-green: #16a34a;
+  --fc-green-dark: #15803d;
+  --fc-green-soft: #ecfdf3;
+  --fc-red-soft: #fef2f2;
+  --fc-bg: #f6f8f7;
+  --fc-border: #e5e9e7;
+  --fc-radius: 1rem;
+}
+body { background: var(--fc-bg); color: #1f2937; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.fc-navbar { background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--fc-border); }
+.fc-footer { background: #fff; border-top: 1px solid var(--fc-border); }
+
+.fc-card { background: #fff; border: 1px solid var(--fc-border); border-radius: var(--fc-radius); box-shadow: 0 2px 10px rgba(16, 24, 40, .05); }
+
+.fc-hero { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 60%); border-bottom: 1px solid var(--fc-border); }
+.fc-hero-icon, .fc-step, .fc-stat-icon {
+  width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fc-green-soft); color: var(--fc-green); font-size: 1.8rem;
+}
+.fc-step { width: 56px; height: 56px; font-size: 1.5rem; }
+.fc-stat-icon { width: 48px; height: 48px; font-size: 1.3rem; flex-shrink: 0; }
+.fc-stat-icon-bad { background: var(--fc-red-soft); color: #dc2626; }
+.fc-chip { background: var(--fc-green-soft); color: var(--fc-green-dark); border: 1px solid #bbf7d0; }
+
+.btn-success { --bs-btn-bg: var(--fc-green); --bs-btn-border-color: var(--fc-green);
+  --bs-btn-hover-bg: var(--fc-green-dark); --bs-btn-hover-border-color: var(--fc-green-dark);
+  --bs-btn-active-bg: var(--fc-green-dark); --bs-btn-disabled-bg: var(--fc-green); }
+.btn-outline-success { --bs-btn-color: var(--fc-green); --bs-btn-border-color: var(--fc-green);
+  --bs-btn-hover-bg: var(--fc-green); --bs-btn-hover-border-color: var(--fc-green); }
+a { color: var(--fc-green-dark); }
+
+/* Upload */
+.fc-dropzone { border: 2px dashed #86efac; border-radius: var(--fc-radius); background: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
+.fc-dropzone:hover, .fc-dropzone:focus, .fc-dropzone.dragover { background: var(--fc-green-soft); border-color: var(--fc-green); outline: none; }
+.fc-preview { max-height: 320px; max-width: 100%; border-radius: .75rem; object-fit: contain; }
+
+/* Result */
+.fc-result-img { width: 100%; max-height: 460px; object-fit: contain; border-radius: .75rem; background: #f3f4f6; }
+.fc-result-healthy { border-left: 6px solid var(--fc-green); }
+.fc-result-rotten { border-left: 6px solid #dc2626; }
+.fc-status-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #fff; flex-shrink: 0; }
+.fc-status-icon.ok { background: var(--fc-green); }
+.fc-status-icon.bad { background: #dc2626; }
+.fc-progress { height: 14px; }
+
+/* Lists / cards */
+.fc-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: .5rem; }
+.fc-card-img { width: 100%; height: 160px; object-fit: cover; background: #f3f4f6; display: block; }
+.fc-chart-box { position: relative; height: 260px; }
+
+@media (max-width: 575.98px) {
+  .display-4 { font-size: 2.1rem; }
+  .fc-card-img { height: 120px; }
+}

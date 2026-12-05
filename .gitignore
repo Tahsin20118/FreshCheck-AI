@@ -1,0 +1,38 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+*.log
+staticfiles/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# User uploads (keep the folder, ignore the content)
+media/uploads/*
+!media/uploads/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Trained model (~273 MB, above GitHub's 100 MB file limit).
+# By default it is NOT committed - see README "Model file and GitHub".
+# To use Git LFS instead, delete the next line and follow the README.
+ml_model/*.h5

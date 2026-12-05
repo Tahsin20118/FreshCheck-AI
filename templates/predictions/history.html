@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 fw-bold mb-0">Prediction history</h1>
+    <a href="{% url 'predictions:upload' %}" class="btn btn-success"><i class="bi bi-camera"></i> Analyze an image</a>
+  </div>
+
+  <div class="btn-group mb-4" role="group" aria-label="Filter by condition">
+    <a href="{% url 'predictions:history' %}" class="btn btn-sm {% if not condition %}btn-success{% else %}btn-outline-success{% endif %}">All</a>
+    <a href="?condition=Healthy" class="btn btn-sm {% if condition == 'Healthy' %}btn-success{% else %}btn-outline-success{% endif %}">Healthy</a>
+    <a href="?condition=Rotten" class="btn btn-sm {% if condition == 'Rotten' %}btn-success{% else %}btn-outline-success{% endif %}">Rotten</a>
+  </div>
+
+  {% if page_obj.object_list %}
+  <div class="row g-3">
+    {% for p in page_obj %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="fc-card h-100 overflow-hidden d-flex flex-column">
+        <a href="{% url 'predictions:detail' p.pk %}">
+          <img src="{% url 'predictions:image' p.pk %}" alt="{{ p.produce }}" class="fc-card-img" loading="lazy">
+        </a>
+        <div class="p-3 flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start">
+            <span class="fw-semibold">{{ p.produce }}</span>
+            <span class="badge {% if p.is_healthy %}text-bg-success{% else %}text-bg-danger{% endif %}">{{ p.condition }}</span>
+          </div>
+          <div class="small text-muted">{{ p.confidence_percent|floatformat:1 }}% confidence</div>
+          <div class="small text-muted">{{ p.created_at|date:"M d, Y H:i" }}</div>
+        </div>
+        <div class="px-3 pb-3 d-flex gap-2">
+          <a href="{% url 'predictions:detail' p.pk %}" class="btn btn-sm btn-outline-success flex-grow-1">Details</a>
+          <button type="button" class="btn btn-sm btn-outline-danger" aria-label="Delete prediction"
+                  data-bs-toggle="modal" data-bs-target="#deleteModal"
+                  data-delete-url="{% url 'predictions:delete' p.pk %}"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-4" aria-label="History pages"><ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if condition %}&amp;condition={{ condition }}{% endif %}">Previous</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if condition %}&amp;condition={{ condition }}{% endif %}">Next</a></li>
+    {% endif %}
+  </ul></nav>
+  {% endif %}
+  {% else %}
+  <div class="fc-card p-5 text-center">
+    <div class="fc-hero-icon mb-3"><i class="bi bi-clock-history"></i></div>
+    <h2 class="h5">{% if condition %}No {{ condition|lower }} predictions yet{% else %}No predictions yet{% endif %}</h2>
+    <p class="text-muted">Your analyzed images will be listed here.</p>
+    <a href="{% url 'predictions:upload' %}" class="btn btn-success">Analyze an image</a>
+  </div>
+  {% endif %}
+</div>
+{% include "predictions/_delete_modal.html" %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/delete-modal.js' %}"></script>{% endblock %}

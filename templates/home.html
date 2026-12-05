@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fruit &amp; Vegetable Quality Detection{% endblock %}
+{% block content %}
+
+<section class="fc-hero py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge rounded-pill text-bg-success-subtle text-success-emphasis mb-3">
+          <i class="bi bi-cpu"></i> Deep learning &middot; ResNet50V2
+        </span>
+        <h1 class="display-4 fw-bold mb-3">Is it fresh or rotten?<br><span class="text-success">Let AI check.</span></h1>
+        <p class="lead text-muted mb-4">
+          FreshCheck AI analyses a photo of a fruit or vegetable and predicts whether it is
+          <strong>healthy</strong> or <strong>rotten</strong>, with a confidence score and the top 3 most likely classes.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if user.is_authenticated %}
+            <a href="{% url 'predictions:upload' %}" class="btn btn-success btn-lg px-4"><i class="bi bi-camera"></i> Start analysis</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">Dashboard</a>
+          {% else %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-success btn-lg px-4"><i class="bi bi-camera"></i> Start analysis</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-secondary btn-lg">Log in</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="fc-card p-4 text-center">
+          <div class="fc-hero-icon mb-3"><i class="bi bi-flower1"></i></div>
+          <h2 class="h5">{{ num_classes }} classes recognised</h2>
+          <p class="text-muted mb-0">
+            {{ produce_types|length }} kinds of produce, each in a Healthy and a Rotten condition.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="text-center fw-bold mb-4">How it works</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="fc-card p-4 h-100 text-center">
+        <div class="fc-step mb-3"><i class="bi bi-upload"></i></div>
+        <h3 class="h5">1. Upload a photo</h3>
+        <p class="text-muted mb-0">Choose a JPG, PNG or WEBP image of a single fruit or vegetable.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="fc-card p-4 h-100 text-center">
+        <div class="fc-step mb-3"><i class="bi bi-cpu"></i></div>
+        <h3 class="h5">2. The model analyses it</h3>
+        <p class="text-muted mb-0">The image is resized to 224&times;224 and passed through a fine-tuned ResNet50V2 network.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="fc-card p-4 h-100 text-center">
+        <div class="fc-step mb-3"><i class="bi bi-clipboard2-pulse"></i></div>
+        <h3 class="h5">3. Get the result</h3>
+        <p class="text-muted mb-0">See the predicted class, Healthy or Rotten, the confidence and the top 3 predictions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if produce_types %}
+<section class="container py-4">
+  <h2 class="text-center fw-bold mb-4">Supported fruits &amp; vegetables</h2>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    {% for item in produce_types %}
+    <span class="badge rounded-pill fc-chip fs-6 fw-normal px-3 py-2">{{ item }}</span>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="container py-4">
+  <div class="fc-card p-4">
+    <h2 class="h5 fw-bold"><i class="bi bi-info-circle text-success"></i> About the model</h2>
+    <p class="text-muted mb-0">
+      Trained with transfer learning on the Kaggle dataset
+      <em>Fruit and Vegetable Disease (Healthy vs Rotten)</em>, then fine-tuned. On the project's held-out
+      test split (2,836 images) it reached about 97.4% accuracy. The model only knows these {{ num_classes }}
+      classes, so photos of other items may still receive a (wrong) answer. Treat results as an
+      estimate, not a guarantee.
+    </p>
+  </div>
+</section>
+{% endblock %}

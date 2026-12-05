@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Analyze an image{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h3 fw-bold">Analyze an image</h1>
+      <p class="text-muted">Upload a clear photo of a single fruit or vegetable. JPG, JPEG, PNG or WEBP, up to {{ max_upload_mb }} MB.</p>
+
+      <form method="post" enctype="multipart/form-data" id="upload-form" data-max-mb="{{ max_upload_mb }}" novalidate>
+        {% csrf_token %}
+        <div id="drop-zone" class="fc-dropzone text-center p-4 p-md-5 mb-3" tabindex="0" role="button"
+             aria-label="Choose or drop an image">
+          <div id="drop-prompt">
+            <div class="fc-hero-icon mb-3"><i class="bi bi-cloud-arrow-up"></i></div>
+            <p class="fw-medium mb-1">Drag &amp; drop an image here</p>
+            <p class="text-muted mb-3">or</p>
+            <span class="btn btn-outline-success">Browse files</span>
+          </div>
+          <div id="preview-wrap" class="d-none">
+            <img id="preview" src="" alt="Selected image preview" class="fc-preview mb-3">
+            <p id="file-name" class="small text-muted mb-0"></p>
+          </div>
+          {{ form.image }}
+        </div>
+
+        <div id="client-error" class="alert alert-danger d-none" role="alert"></div>
+        {% for error in form.image.errors %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endfor %}
+
+        <div class="d-flex gap-2">
+          <button type="submit" id="submit-btn" class="btn btn-success btn-lg" disabled>
+            <span id="submit-label"><i class="bi bi-magic"></i> Analyze</span>
+            <span id="submit-loading" class="d-none">
+              <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Analyzing...
+            </span>
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-outline-secondary btn-lg d-none">Clear</button>
+        </div>
+        <p id="loading-note" class="small text-muted mt-3 d-none">
+          Analysis in progress. The first analysis after starting the server can take longer while the model loads.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/upload.js' %}"></script>{% endblock %}

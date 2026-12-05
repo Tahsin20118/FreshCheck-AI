@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ prediction.produce }} - {{ prediction.condition }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'predictions:history' %}">History</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Result</li>
+  </ol></nav>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="fc-card p-3">
+        <img src="{% url 'predictions:image' prediction.pk %}" alt="Uploaded {{ prediction.produce }}" class="fc-result-img">
+        <p class="small text-muted mt-2 mb-0"><i class="bi bi-clock"></i> {{ prediction.created_at|date:"F j, Y, H:i" }} (UTC)</p>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="fc-card p-4 mb-3 {% if prediction.is_healthy %}fc-result-healthy{% else %}fc-result-rotten{% endif %}">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="fc-status-icon {% if prediction.is_healthy %}ok{% else %}bad{% endif %}">
+            <i class="bi {% if prediction.is_healthy %}bi-check-lg{% else %}bi-x-lg{% endif %}"></i>
+          </div>
+          <div>
+            <div class="text-muted small">Predicted class</div>
+            <h1 class="h3 fw-bold mb-0">{{ prediction.produce }}</h1>
+            <span class="badge fs-6 {% if prediction.is_healthy %}text-bg-success{% else %}text-bg-danger{% endif %}">{{ prediction.condition }}</span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between"><span class="fw-medium">Confidence</span>
+          <span class="fw-bold">{{ prediction.confidence_percent|floatformat:1 }}%</span></div>
+        <div class="progress fc-progress mb-2" role="progressbar" aria-label="Confidence"
+             aria-valuenow="{{ prediction.confidence_percent|floatformat:0 }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar {% if prediction.is_healthy %}bg-success{% else %}bg-danger{% endif %}"
+               style="width: {{ prediction.confidence_percent|stringformat:'.1f' }}%"></div>
+        </div>
+
+        {% if prediction.is_low_confidence %}
+        <div class="alert alert-warning py-2 mt-3 mb-0 small">
+          <i class="bi bi-exclamation-triangle"></i> The model is not very sure about this image.
+          Try a clearer, well-lit photo of a single item.
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="fc-card p-4 mb-3">
+        <h2 class="h6 fw-bold mb-3">Top 3 predictions</h2>
+        {% for row in prediction.top_predictions_display %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small">
+            <span class="fw-medium">{{ forloop.counter }}. {{ row.label }}</span>
+            <span>{{ row.percent|floatformat:1 }}%</span>
+          </div>
+          <div class="progress" style="height: 8px;" role="progressbar" aria-label="{{ row.label }}">
+            <div class="progress-bar {% if row.condition == 'Healthy' %}bg-success{% elif row.condition == 'Rotten' %}bg-danger{% else %}bg-secondary{% endif %}"
+                 style="width: {{ row.percent|stringformat:'.1f' }}%"></div>
+          </div>
+        </div>
+        {% endfor %}
+        <p class="small text-muted mb-0">
+          Confidence is the model's probability estimate, not a guarantee that the prediction is correct.
+        </p>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'predictions:upload' %}" class="btn btn-success"><i class="bi bi-camera"></i> Analyze another image</a>
+        <a href="{% url 'predictions:history' %}" class="btn btn-outline-secondary">View history</a>
+        <button type="button" class="btn btn-outline-danger ms-auto" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                data-delete-url="{% url 'predictions:delete' prediction.pk %}"><i class="bi bi-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% include "predictions/_delete_modal.html" %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/delete-modal.js' %}"></script>{% endblock %}

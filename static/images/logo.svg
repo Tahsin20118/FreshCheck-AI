@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FreshCheck AI">
+  <circle cx="32" cy="32" r="30" fill="#16a34a"/>
+  <path d="M32 14c8 2 14 8 14 18 0 8-6 14-14 14S18 40 18 32c0-10 6-16 14-18z" fill="#bbf7d0"/>
+  <path d="M24 33l6 6 11-12" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

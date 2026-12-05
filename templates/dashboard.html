@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-0">Dashboard</h1>
+      <p class="text-muted mb-0">Your analysis activity, {{ user.username }}.</p>
+    </div>
+    <a href="{% url 'predictions:upload' %}" class="btn btn-success"><i class="bi bi-camera"></i> Analyze an image</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+      <div class="fc-card p-3 d-flex align-items-center gap-3">
+        <div class="fc-stat-icon"><i class="bi bi-images"></i></div>
+        <div><div class="text-muted small">Total predictions</div><div class="h3 fw-bold mb-0">{{ total }}</div></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="fc-card p-3 d-flex align-items-center gap-3">
+        <div class="fc-stat-icon"><i class="bi bi-check-circle"></i></div>
+        <div><div class="text-muted small">Healthy</div><div class="h3 fw-bold mb-0 text-success">{{ healthy }}</div></div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="fc-card p-3 d-flex align-items-center gap-3">
+        <div class="fc-stat-icon fc-stat-icon-bad"><i class="bi bi-exclamation-triangle"></i></div>
+        <div><div class="text-muted small">Rotten</div><div class="h3 fw-bold mb-0 text-danger">{{ rotten }}</div></div>
+      </div>
+    </div>
+  </div>
+
+  {% if total %}
+  <div class="row g-3 mb-4">
+    <div class="col-lg-4">
+      <div class="fc-card p-3 h-100">
+        <h2 class="h6 fw-bold">Healthy vs Rotten</h2>
+        <div class="fc-chart-box"><canvas id="conditionChart" aria-label="Healthy versus rotten distribution" role="img"></canvas></div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="fc-card p-3 h-100">
+        <h2 class="h6 fw-bold">Activity - last {{ activity_days }} days</h2>
+        <div class="fc-chart-box"><canvas id="activityChart" aria-label="Predictions per day" role="img"></canvas></div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="fc-card p-3">
+        <h2 class="h6 fw-bold">Most analyzed produce</h2>
+        <div class="fc-chart-box"><canvas id="categoryChart" aria-label="Most analyzed categories" role="img"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h6 fw-bold mb-0">Recent predictions</h2>
+      <a href="{% url 'predictions:history' %}" class="small">View all history &rarr;</a>
+    </div>
+    <div class="list-group list-group-flush">
+      {% for p in recent %}
+      <a href="{% url 'predictions:detail' p.pk %}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+        <img src="{% url 'predictions:image' p.pk %}" alt="" class="fc-thumb" loading="lazy">
+        <div class="flex-grow-1">
+          <div class="fw-medium">{{ p.produce }}
+            <span class="badge {% if p.is_healthy %}text-bg-success{% else %}text-bg-danger{% endif %}">{{ p.condition }}</span>
+          </div>
+          <div class="small text-muted">{{ p.created_at|date:"M d, Y H:i" }}</div>
+        </div>
+        <div class="fw-semibold">{{ p.confidence_percent|floatformat:1 }}%</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {{ chart_data|json_script:"chart-data" }}
+  {% else %}
+  <div class="fc-card p-5 text-center">
+    <div class="fc-hero-icon mb-3"><i class="bi bi-bar-chart"></i></div>
+    <h2 class="h5">No predictions yet</h2>
+    <p class="text-muted">Analyze your first image and your statistics will appear here.</p>
+    <a href="{% url 'predictions:upload' %}" class="btn btn-success">Analyze an image</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if total %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endif %}
+{% endblock %}
